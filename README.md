@@ -1,16 +1,48 @@
 # ksay
 
-macOS voice-to-text & AI rewriting assistant.
+一款面向开发者与知识工作者的 **macOS 原生语音输入与 AI 语音助手**（Apple Silicon 优化）。  
+在任意应用中按下快捷键即可语音听写、看屏改写、记录会议或沉淀灵感，兼顾**本地隐私离线速度**与**代码/专业术语高准确率**。
 
-## Download
+## 下载安装
 
-Get the latest macOS (Apple Silicon) `.dmg` installer from [**Releases**](https://github.com/HuangLK/ksay-public/releases/latest).
+前往 [**Releases**](https://github.com/HuangLK/ksay-public/releases/latest) 下载最新版 `ksay_<version>_aarch64.dmg`（支持 Apple Silicon Mac）：
 
-## Installation
-
-1. Open `ksay_<version>_aarch64.dmg` and drag **ksay.app** into **Applications**.
-2. If macOS Gatekeeper warns that the app is unnotarized, run once in Terminal:
+1. 打开 `.dmg`，将 **ksay.app** 拖入 **Applications（应用程序）**。
+2. 若首次打开时 macOS Gatekeeper 提示未公证，在终端运行一次：
    ```bash
    xattr -cr /Applications/ksay.app
    ```
-3. Launch **ksay** and grant Microphone, Accessibility, and (optional) Screen Recording permissions when prompted.
+3. 启动 **ksay**，按提示授予 **麦克风**、**辅助功能**（自动粘贴与输入框聚焦）以及可选的 **屏幕录制**（用于屏幕术语 OCR、看屏指令与会议系统音录制）权限。
+
+---
+
+## 核心功能
+
+### 1. 全局极速语音听写（Dictation）
+- **随按随说**：支持自定义全局快捷键，或长按 **右 ⌘**（亦可选 **右 ⌥**）即时开始听写，松手自动转写并粘贴进当前焦点输入框。
+- **智能微创改写**：自动去除口语语气词、卡顿重复与中途改口，补全标点与中英混排空格；短句支持 **Smart Skip** 零延迟直出，长段口述自动整理为清晰文本，内置质量校验防止模型幻觉或抢答。
+- **贴心交互细节**：悬浮窗实时展示识别预览，录音时自动暂停正在播放的音乐/视频并在结束后恢复；自动识别密码框并仅复制到剪贴板。
+
+### 2. 屏幕上下文与代码术语增强（On-Device Vision OCR）
+- **看懂屏幕上的专业词**：说话时在后台并行读取当前窗口信息（Accessibility + 本地 **Apple Vision OCR**，全程在内存完成、不落盘也不上传截图）。
+- **代码术语精准还原**：自动提取屏幕上可见的 `snake_case`、`camelCase`、`PascalCase`、文件名、路径与缩写，**同时注入 ASR 热词与 LLM 纠错上下文**，把读不准的英文术语或中文谐音还原为屏幕上的准确拼写。
+- **热词与自动学习**：支持自定义热词与 `错词->正词` 映射，并能从日常听写与手动修正中自动学习高频领域词表。
+
+### 3. 看屏指令模式与跨应用行动（Command Mode & Connectors）
+- **划词改写 & 看屏代写**：长按 **右 ⌘ + 右 ⌥** 触发指令模式，自动结合当前选中文本、窗口内容与窗口画面，一句话完成润色、翻译、总结或直接起草聊天/邮件回复。
+- **跨应用连接器**：支持联动 Apple 日历、提醒事项、Chrome 浏览器及自定义 **MCP Server**，直接用语音执行操作（写操作前提供确认弹窗）。
+
+### 4. 会议录音与实时字幕（Meetings）
+- 支持同时录制麦克风与系统音频（适配 Teams、Google Meet、Zoom 等，Teams 桌面端支持自动启停）。
+- 提供实时字幕、本地声纹说话人区分、会后校对整理与 Markdown 会议纪要导出。
+
+### 5. 边看边说灵感记录（Think Aloud）
+- 自由口述阅读、看代码或看视频时的想法，自动按时间线关联当前屏幕上下文与背景音频，整理成结构化笔记。
+
+### 6. 本地与云端多引擎自由切换
+- **语音识别（STT）**：内置 Apple Silicon **Local MLX**（`Qwen3-ASR-1.7B-4bit` 常驻内存、低延迟实时预览）、本地 **Whisper**（Metal 加速），以及云端 **火山引擎流式 ASR**、**阿里云 DashScope**。
+- **大模型改写（LLM）**：支持 **DeepSeek、OpenRouter、OpenAI、Anthropic、Gemini、阿里云、火山引擎、Ollama**，支持主备模型自动容灾切换与应用级自定义 Prompt 规则。
+
+### 7. 本地语音记忆与 MCP 集成
+- 历史记录、标签收藏与个人写作风格画像（Profile）均保存在本地 SQLite。
+- 内置本地 `ksay-mcp` 服务（按需开启权限范围），可将你的听写、收藏、会议与 Think Aloud 记忆接入 Antigravity、Cursor、Claude Code、Codex 等 AI 工具。
